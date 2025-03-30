@@ -80,12 +80,38 @@ public class OperatorManagementSystem {
 
   public void createOperator(String operatorName, String location) {    
     
+    /// -------------------------
+    /// Check Operator Validity
+    /// - operatorName must be at least 3 characters.
+    /// - location must be in the Types.Location enum, case insensitive, using Te Reo or English, or abbreviations.
+    /// -------------------------
+    
+    // ensure that operatorName is at least 3 characters and not null
+    if(operatorName.length() < 3){
+      // print message
+      System.out.println(MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.getMessage(operatorName));
+      return; // return null
+    }
+    else if(operatorName.equals(null)){
+      // print message
+      System.out.println(MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.getMessage("null"));
+      return; // return null
+    }
+
+    
     // retrieve enum location from location string
     Types.Location loc = Helper.setLocation(location);
 
-    // detect if operator with same name and location already exists in OperatorList
-    String locname;
+    // ensure that location name is in the Types.Location enum
+    if(loc.equals(null)){
+      System.out.println(MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.getMessage(location));
+      return;
+    }
 
+
+    // detect if operator with same name and location already exists in OperatorList
+    String locname; 
+    // iterate through each element in operator
     for(Operator operator : OperatorList){
       if(operator.getName().equals(operatorName) && operator.getLocation().equals(loc)){
         
@@ -99,6 +125,10 @@ public class OperatorManagementSystem {
     }
 
 
+    /// ------------------------
+    /// Operator Creation
+    /// ------------------------
+    /// executes once operator input is proven to be valid
     int id = 1; // ID number of created operator
     
     // get amount of previous operators established in the same location
@@ -114,8 +144,6 @@ public class OperatorManagementSystem {
     // Create Operator
     Operator createdOperator = new Operator(operatorName, loc, id);
     OperatorList.add(createdOperator);  
-
-
   }
 
 

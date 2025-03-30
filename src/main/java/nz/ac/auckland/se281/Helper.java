@@ -49,7 +49,7 @@ public class Helper {
     else if(location.equals("dud") || location.equals("dunedin") || location.equals("ōtepoti") || location.equals("dun")){ 
       return Types.Location.DUD; 
     }
-    return Types.Location.DUD; // fix later
+    return null; // if location is not valid, return null
   }
 
   public static String ThreeDigit(int num){
