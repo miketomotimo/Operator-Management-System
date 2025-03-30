@@ -73,8 +73,6 @@ public class OperatorManagementSystem {
       }
 
     }
-    // 0 operators
-    //else{}
   }
 
 
@@ -90,10 +88,13 @@ public class OperatorManagementSystem {
 
     for(Operator operator : OperatorList){
       if(operator.getName().equals(operatorName) && operator.getLocation().equals(loc)){
+        
         // format locname with loc format then print message 
         locname = Helper.locFormat(operator.getLocation().getNameEnglish(), operator.getLocation().getNameTeReo());
         System.out.println(MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.getMessage(operator.getName(), locname));
-        return; // end method immediately afterwards
+        
+        // end method immediately afterwards
+        return; 
       }
     }
 

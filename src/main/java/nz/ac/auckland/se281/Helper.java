@@ -24,29 +24,29 @@ public class Helper {
     location = location.toLowerCase(); // make case insensitive
     
     // assign location enum from Types.java to location attribute
-    // 
-    if(location.equals("akl") || location.equals("auckland") || location.equals("tāmaki makaurau")){ 
+    // also include common nicknames
+    if(location.equals("akl") || location.equals("auckland") || location.equals("tāmaki makaurau") || location.equals("auck")){ 
       return Types.Location.AKL; 
     }
-    else if(location.equals("hlz") || location.equals("hamilton") || location.equals("kirikiriroa")){ 
+    else if(location.equals("hlz") || location.equals("hamilton") || location.equals("kirikiriroa") || location.equals("ham")){ 
       return Types.Location.HLZ; 
     }
     else if(location.equals("trg") || location.equals("tauranga") || location.equals("ranga")){
       return Types.Location.TRG; 
     }
-    else if(location.equals("tuo") || location.equals("taupo") || location.equals("taupō-nui-a-tia")){ 
+    else if(location.equals("tuo") || location.equals("taupo") || location.equals("taupō-nui-a-tia") || location.equals("tau")){ 
       return Types.Location.TUO; 
     }
-    else if(location.equals("wlg") || location.equals("wellington") || location.equals("te whanganui-a-tara")){ 
+    else if(location.equals("wlg") || location.equals("wellington") || location.equals("te whanganui-a-tara") || location.equals("well")){ 
       return Types.Location.WLG; 
     }
-    else if(location.equals("nsn") || location.equals("nelson") || location.equals("whakatu")){ 
+    else if(location.equals("nsn") || location.equals("nelson") || location.equals("whakatu") || location.equals("nel")){ 
       return Types.Location.NSN; 
     }
-    else if(location.equals("chc") || location.equals("christchurch") || location.equals("ōtautahi")){ 
+    else if(location.equals("chc") || location.equals("christchurch") || location.equals("ōtautahi") || location.equals("christ")){ 
       return Types.Location.CHC; 
     }
-    else if(location.equals("dud") || location.equals("dunedin") || location.equals("ōtepoti")){ 
+    else if(location.equals("dud") || location.equals("dunedin") || location.equals("ōtepoti") || location.equals("dun")){ 
       return Types.Location.DUD; 
     }
     return Types.Location.DUD; // fix later
