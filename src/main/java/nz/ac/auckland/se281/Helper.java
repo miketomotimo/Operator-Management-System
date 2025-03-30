@@ -68,4 +68,20 @@ public class Helper {
     }
   }
 
+  public static String makeIntroMessage(int amount){
+    // amount is either Operator.size(), or matches
+    String introMessage;
+
+    // introductory message
+    if(amount > 1){
+      introMessage = MessageCli.OPERATORS_FOUND.getMessage("are", Integer.toString(amount), "s", ":");
+    }
+    else if(amount == 1){ // in case of only 1 operator found
+      introMessage = MessageCli.OPERATORS_FOUND.getMessage("is","1", "", ":");
+    }
+    else{ introMessage = MessageCli.OPERATORS_FOUND.getMessage("are","no","s","."); } 
+
+    return introMessage;
+  }
+
 }

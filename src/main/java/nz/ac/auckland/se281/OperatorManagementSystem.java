@@ -12,18 +12,18 @@ public class OperatorManagementSystem {
 
 
   public void searchOperators(String keyword) {
-    String operatorName, locName, ID;
+    String operatorName, locName, ID; // parameters used to store attributes of Operators
 
+    
+    
     // use message.cli file to format printed message
     if(keyword.equals("*") && OperatorList.size() > 0){
       
-      // print initial message 
-      if(OperatorList.size() > 1){
-        System.out.println(MessageCli.OPERATORS_FOUND.getMessage("are", Integer.toString(OperatorList.size()), "s", ":"));
-      }
-      else{ // in case of only 1 operator found
-        System.out.println(MessageCli.OPERATORS_FOUND.getMessage("is","1", "", ":"));
-      }
+      /// ----------------------
+      ///  print initial message 
+      /// ----------------------
+      // create introductory message with all operators 
+      System.out.println(Helper.makeIntroMessage(OperatorList.size()));
 
       // print all entries
       for(Operator operator : OperatorList){
@@ -37,7 +37,7 @@ public class OperatorManagementSystem {
       }
     }
     else{
-      // named operator
+      
       // turn keyword into location object
       Types.Location location = Helper.setLocation(keyword);
       int matches = 0;
@@ -50,13 +50,7 @@ public class OperatorManagementSystem {
       }  
       
       // introductory message
-      if(matches > 1){
-        System.out.println(MessageCli.OPERATORS_FOUND.getMessage("are", Integer.toString(matches), "s", ":"));
-      }
-      else if(matches == 1){ // in case of only 1 operator found
-        System.out.println(MessageCli.OPERATORS_FOUND.getMessage("is","1", "", ":"));
-      }
-      else{ System.out.println(MessageCli.OPERATORS_FOUND.getMessage("are","no","s",".")); }
+      System.out.println(Helper.makeIntroMessage(matches));
 
       // print all entries
       if(matches > 0){
@@ -128,7 +122,8 @@ public class OperatorManagementSystem {
     /// ------------------------
     /// Operator Creation
     /// ------------------------
-    /// executes once operator input is proven to be valid
+    
+    // executes once operator input is proven to be valid
     int id = 1; // ID number of created operator
     
     // get amount of previous operators established in the same location

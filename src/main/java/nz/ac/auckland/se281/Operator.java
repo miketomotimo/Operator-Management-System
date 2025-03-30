@@ -19,14 +19,9 @@ public class Operator {
     // message when operator is created successfully
     String engName = this.location.getNameEnglish();
     String tereoName = this.location.getNameTeReo();
+    String locFormat = Helper.locFormat(engName, tereoName); // in case of engName and tereoName are identical
 
-    // in case of te reo name and english name are identical, don't print both
-    if(engName.equals(tereoName)){
-      System.out.println(MessageCli.OPERATOR_CREATED.getMessage(name, id, engName));
-    }
-    else{
-      System.out.println(MessageCli.OPERATOR_CREATED.getMessage(name, id, engName + " | " + tereoName));
-    }
+    System.out.println(MessageCli.OPERATOR_CREATED.getMessage(name, id, locFormat));
   }
 
   public String getName(){
