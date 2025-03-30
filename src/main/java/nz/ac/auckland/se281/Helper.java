@@ -28,7 +28,7 @@ public class Helper {
     else if(location.equals("HLZ") || location.equals("Hamilton") || location.equals("Kirikiriroa")){ 
       return Types.Location.HLZ; 
     }
-    else if(location.equals("TRG") || location.equals("Tauranga")){
+    else if(location.equals("TRG") || location.equals("Tauranga") || location.equals("ranga")){
       return Types.Location.TRG; 
     }
     else if(location.equals("TUO") || location.equals("Taupo") || location.equals("Taupō-nui-a-Tia")){ 
@@ -52,6 +52,17 @@ public class Helper {
   public static String ThreeDigit(int num){
     // pad number zeroes until it is 3 digits long
     return String.format("%03d", num);
+  }
+
+  // loc format 
+  public static String locFormat(String eng, String teReo){
+    
+    if(eng.equals(teReo)){
+      return eng;
+    }
+    else{
+      return eng + " | " + teReo;
+    }
   }
 
 }
