@@ -19,6 +19,7 @@ public class Helper {
     return initials.toUpperCase(); 
   }
 
+  
   // get location data type from a string
   public static Types.Location setLocation(String location){
     location = location.toLowerCase(); // make case insensitive
