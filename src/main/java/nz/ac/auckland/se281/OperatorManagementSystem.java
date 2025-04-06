@@ -11,18 +11,19 @@ public class OperatorManagementSystem {
 
 
 
+  /// -------------------------------------------
+  /// Search Operators using keyword as a filter.
+  /// keyword is a name of a location or *.
+  /// * will print all created operators.
+  /// -------------------------------------------
   public void searchOperators(String keyword) {
     String operatorName, locName, ID; // parameters used to store attributes of Operators
-
-    
-    
-    // use message.cli file to format printed message
+  
+    /// -------------------
+    /// Print all operators
+    /// -------------------
     if(keyword.equals("*") && OperatorList.size() > 0){
-      
-      /// ----------------------
-      ///  print initial message 
-      /// ----------------------
-      // create introductory message with all operators 
+      // print initial message 
       System.out.println(Helper.makeIntroMessage(OperatorList.size()));
 
       // print all entries
@@ -36,8 +37,12 @@ public class OperatorManagementSystem {
         System.out.println(MessageCli.OPERATOR_ENTRY.getMessage(operatorName, ID, locName));
       }
     }
+
+    /// --------------------
+    /// If keyword is not *
+    /// --------------------
     else{
-      
+
       // turn keyword into location object
       Types.Location location = Helper.setLocation(keyword);
       int matches = 0;
@@ -65,8 +70,9 @@ public class OperatorManagementSystem {
           }
         }
       }
-
     }
+
+
   }
 
 
@@ -84,20 +90,14 @@ public class OperatorManagementSystem {
     if(operatorName.length() < 3){
       // print message
       System.out.println(MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.getMessage(operatorName));
-      return; // return null
+      return; 
     }
-    else if(operatorName.equals(null)){
-      // print message
-      System.out.println(MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.getMessage("null"));
-      return; // return null
-    }
-
     
     // retrieve enum location from location string
     Types.Location loc = Helper.setLocation(location);
 
     // ensure that location name is in the Types.Location enum
-    if(loc.equals(null)){
+    if(loc == null){
       System.out.println(MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.getMessage(location));
       return;
     }
