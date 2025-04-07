@@ -13,11 +13,14 @@ public class OperatorManagementSystem {
 
   /// -------------------------------------------
   /// Search Operators using keyword as a filter.
-  /// keyword is a name of a location or *.
+  /// keyword is a name of a lOCATION, name of OPERATOR, or *.
   /// * will print all created operators.
   /// -------------------------------------------
   public void searchOperators(String keyword) {
     String operatorName, locName, ID; // parameters used to store attributes of Operators
+
+    // remove trailing spaces in keyword
+    keyword = keyword.trim().toLowerCase();
   
     /// -------------------
     /// Print all operators
@@ -43,13 +46,16 @@ public class OperatorManagementSystem {
     /// --------------------
     else{
 
-      // turn keyword into location object
-      Types.Location location = Helper.setLocation(keyword);
-      int matches = 0;
+      //String normalKeyword = Helper.normaliseString(keyword); // ignore accents in keyword
+      Types.Location location = Helper.setLocation(keyword);// turn keyword into location object
+      int matches = 0; // amount of operators that fulfill the criteria
 
       // iterate through all operator in OperatorList and see if it matches location
       for(Operator operator : OperatorList){
-        if(operator.getLocation().equals(location)){
+        // first ignore all accents in operator name
+        operatorName = operator.getName();
+        // if the location match or operatorName contains normalised keyword
+        if(operator.getLocation().equals(location) || operatorName.contains(keyword)){
           matches++;
         }
       }  
@@ -61,11 +67,18 @@ public class OperatorManagementSystem {
       if(matches > 0){
         
         for(Operator operator : OperatorList){
-          if(operator.getLocation().equals(location)){
-            operatorName = operator.getName();
-            ID = operator.getID();
+          // first ignore all accents in operator name
+          operatorName = Helper.normaliseString(operator.getName());
+          
+          // if the location match or operatorName contains normalised keyword, 
+          if(operator.getLocation().equals(location) || operatorName.contains(keyword)){
+            operatorName = operator.getName(); // use the accents when printing operator
+            ID = operator.getID(); // retrieve ID
+
+            // checks if locName should print both english and te reo names or just one
             locName = Helper.locFormat(operator.getLocation().getNameEnglish(), operator.getLocation().getNameTeReo());
             
+            // print formatted message
             System.out.println(MessageCli.OPERATOR_ENTRY.getMessage(operatorName, ID, locName));
           }
         }
@@ -93,7 +106,8 @@ public class OperatorManagementSystem {
       return; 
     }
     
-    // retrieve enum location from location string
+    // retrieve enum location from location 
+    location = location.trim(); // remove trailing spaces from location
     Types.Location loc = Helper.setLocation(location);
 
     // ensure that location name is in the Types.Location enum

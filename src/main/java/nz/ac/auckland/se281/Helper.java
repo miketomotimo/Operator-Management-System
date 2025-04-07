@@ -1,6 +1,5 @@
 package nz.ac.auckland.se281;
 import java.text.Normalizer;
-import java.util.regex.Pattern;
 
 public class Helper {
   
@@ -25,12 +24,11 @@ public class Helper {
   // get location data type from a string
   public static Types.Location setLocation(String location){
     // format location string
-    location = normaliseString(location);// ignore accents in location
     location = location.toLowerCase(); // make case insensitive
     
     // assign location enum from Types.java to location attribute
     // also include common nicknames
-    if(location.equals("akl") || location.equals("auckland") || location.equals("tamaki makaurau") || location.equals("auck")){ 
+    if(location.equals("akl") || location.equals("auckland") || location.equals("tāmaki makaurau") || location.equals("auck")){ 
       return Types.Location.AKL; 
     }
     else if(location.equals("hlz") || location.equals("hamilton") || location.equals("kirikiriroa") || location.equals("ham")){ 
@@ -39,7 +37,7 @@ public class Helper {
     else if(location.equals("trg") || location.equals("tauranga") || location.equals("ranga")){
       return Types.Location.TRG; 
     }
-    else if(location.equals("tuo") || location.equals("taupo") || location.equals("taupo-nui-a-tia") || location.equals("tau")){ 
+    else if(location.equals("tuo") || location.equals("taupo") || location.equals("taupō-nui-a-tia") || location.equals("tau")){ 
       return Types.Location.TUO; 
     }
     else if(location.equals("wlg") || location.equals("wellington") || location.equals("te whanganui-a-tara") || location.equals("well")){ 
@@ -48,10 +46,10 @@ public class Helper {
     else if(location.equals("nsn") || location.equals("nelson") || location.equals("whakatu") || location.equals("nel")){ 
       return Types.Location.NSN; 
     }
-    else if(location.equals("chc") || location.equals("christchurch") || location.equals("otautahi") || location.equals("christ")){ 
+    else if(location.equals("chc") || location.equals("christchurch") || location.equals("ōtautahi") || location.equals("christ")){ 
       return Types.Location.CHC; 
     }
-    else if(location.equals("dud") || location.equals("dunedin") || location.equals("otepoti") || location.equals("dun")){ 
+    else if(location.equals("dud") || location.equals("dunedin") || location.equals("ōtepoti") || location.equals("dun")){ 
       return Types.Location.DUD; 
     }
     return null; // if location is not valid, return null
@@ -97,7 +95,11 @@ public class Helper {
     String normalised;
     // keeps punctuation
     normalised = Normalizer.normalize(original, Normalizer.Form.NFD);
-    normalised = normalised.replaceAll("[^\\p{ASCII}]", "");
+    String output = normalised.replaceAll("\\p{M}", "");
+    //normalised = normalised.replaceAll("[^\\p{ASCII}]", "");
+
+    // make normalised string case insensitive
+    //normalised = normalised.toLowerCase();
 
     return normalised;
   }
