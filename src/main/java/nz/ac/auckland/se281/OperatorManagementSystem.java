@@ -18,9 +18,10 @@ public class OperatorManagementSystem {
   /// -------------------------------------------
   public void searchOperators(String keyword) {
     String operatorName, locName, ID; // parameters used to store attributes of Operators
+    String operatorEngName, operatorTeReoName;
 
     // remove trailing spaces in keyword
-    keyword = keyword.trim().toLowerCase();
+    keyword = Helper.normaliseString(keyword.trim());
   
     /// -------------------
     /// Print all operators
@@ -45,17 +46,18 @@ public class OperatorManagementSystem {
     /// If keyword is not *
     /// --------------------
     else{
-
-      //String normalKeyword = Helper.normaliseString(keyword); // ignore accents in keyword
       Types.Location location = Helper.setLocation(keyword);// turn keyword into location object
       int matches = 0; // amount of operators that fulfill the criteria
 
       // iterate through all operator in OperatorList and see if it matches location
       for(Operator operator : OperatorList){
+        operatorEngName = Helper.normaliseString(operator.getLocation().getNameEnglish());
+        operatorTeReoName = Helper.normaliseString(operator.getLocation().getNameTeReo());
+
         // first ignore all accents in operator name
-        operatorName = operator.getName();
+        operatorName = Helper.normaliseString(operator.getName());
         // if the location match or operatorName contains normalised keyword
-        if(operator.getLocation().equals(location) || operatorName.contains(keyword)){
+        if(operator.getLocation().equals(location) || operatorName.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword)){
           matches++;
         }
       }  
@@ -69,9 +71,11 @@ public class OperatorManagementSystem {
         for(Operator operator : OperatorList){
           // first ignore all accents in operator name
           operatorName = Helper.normaliseString(operator.getName());
+          operatorEngName = Helper.normaliseString(operator.getLocation().getNameEnglish());
+          operatorTeReoName = Helper.normaliseString(operator.getLocation().getNameTeReo());
           
           // if the location match or operatorName contains normalised keyword, 
-          if(operator.getLocation().equals(location) || operatorName.contains(keyword)){
+          if(operator.getLocation().equals(location) || operatorName.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword)){
             operatorName = operator.getName(); // use the accents when printing operator
             ID = operator.getID(); // retrieve ID
 
