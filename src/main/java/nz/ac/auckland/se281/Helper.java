@@ -89,21 +89,4 @@ public class Helper {
 
     return introMessage;
   }
-
-
-  // remove accents from strings with normalize and regex
-  public static String normaliseString(String original){
-    String normalised;
-    // keeps punctuation
-    normalised = Normalizer.normalize(original, Normalizer.Form.NFD);
-    normalised = normalised.replaceAll("\\p{M}", "");
-    //normalised = normalised.replaceAll("[^\\p{ASCII}]", "");
-
-    // make normalised string case insensitive
-    // normalised = normalised.toLowerCase();
-
-    return normalised;
-  }
-
-
 }

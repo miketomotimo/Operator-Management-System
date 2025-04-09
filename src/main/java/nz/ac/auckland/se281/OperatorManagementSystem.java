@@ -51,12 +51,12 @@ public class OperatorManagementSystem {
 
       // iterate through all operator in OperatorList and see if it matches location
       for(Operator operator : OperatorList){
+        // retrieve operator's name, location english name, and location te reo name
         operatorEngName = operator.getLocation().getNameEnglish().toLowerCase();
         operatorTeReoName = operator.getLocation().getNameTeReo().toLowerCase();
-
-        // first ignore all accents in operator name
         operatorName = operator.getName().toLowerCase();
-        // if the location match or operatorName contains normalised keyword
+
+        // if the location match or operatorName/location names contains keyword
         if(operator.getLocation().equals(location) || operatorName.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword)){
           matches++;
         }
@@ -69,15 +69,14 @@ public class OperatorManagementSystem {
       if(matches > 0){
         
         for(Operator operator : OperatorList){
+          // retrieve operator's name, location english name, and location te reo name
           operatorEngName = operator.getLocation().getNameEnglish().toLowerCase();
           operatorTeReoName = operator.getLocation().getNameTeReo().toLowerCase();
-
-          // first ignore all accents in operator name
           operatorName = operator.getName().toLowerCase();
           
-          // if the location match or operatorName contains normalised keyword, 
+          // if the location match or operatorName/location names contains keyword
           if(operator.getLocation().equals(location) || operatorName.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword)){
-            operatorName = operator.getName(); // use the accents when printing operator
+            operatorName = operator.getName(); // get name of operator with proper case
             ID = operator.getID(); // retrieve ID
 
             // checks if locName should print both english and te reo names or just one
