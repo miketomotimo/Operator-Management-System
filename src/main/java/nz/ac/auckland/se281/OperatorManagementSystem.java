@@ -21,7 +21,7 @@ public class OperatorManagementSystem {
     String operatorEngName, operatorTeReoName;
 
     // remove trailing spaces in keyword
-    keyword = Helper.normaliseString(keyword.trim());
+    keyword = keyword.trim().toLowerCase();
   
     /// -------------------
     /// Print all operators
@@ -51,11 +51,11 @@ public class OperatorManagementSystem {
 
       // iterate through all operator in OperatorList and see if it matches location
       for(Operator operator : OperatorList){
-        operatorEngName = Helper.normaliseString(operator.getLocation().getNameEnglish());
-        operatorTeReoName = Helper.normaliseString(operator.getLocation().getNameTeReo());
+        operatorEngName = operator.getLocation().getNameEnglish().toLowerCase();
+        operatorTeReoName = operator.getLocation().getNameTeReo().toLowerCase();
 
         // first ignore all accents in operator name
-        operatorName = Helper.normaliseString(operator.getName());
+        operatorName = operator.getName().toLowerCase();
         // if the location match or operatorName contains normalised keyword
         if(operator.getLocation().equals(location) || operatorName.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword)){
           matches++;
@@ -69,10 +69,11 @@ public class OperatorManagementSystem {
       if(matches > 0){
         
         for(Operator operator : OperatorList){
+          operatorEngName = operator.getLocation().getNameEnglish().toLowerCase();
+          operatorTeReoName = operator.getLocation().getNameTeReo().toLowerCase();
+
           // first ignore all accents in operator name
-          operatorName = Helper.normaliseString(operator.getName());
-          operatorEngName = Helper.normaliseString(operator.getLocation().getNameEnglish());
-          operatorTeReoName = Helper.normaliseString(operator.getLocation().getNameTeReo());
+          operatorName = operator.getName().toLowerCase();
           
           // if the location match or operatorName contains normalised keyword, 
           if(operator.getLocation().equals(location) || operatorName.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword)){
