@@ -1,5 +1,6 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
 
 public class Operator {
 
@@ -7,6 +8,7 @@ public class Operator {
   private String name;
   private Types.Location location;
   private String id;
+  private ArrayList<Activity> ActivityList = new ArrayList<Activity>();
 
   public Operator(String operatorName, Types.Location location, int idNum){
     this.name = operatorName;
@@ -34,6 +36,12 @@ public class Operator {
 
   public String getID(){
     return id;
+  }
+
+  // add an activity to an operator 
+  public void addActivity(String name, Types.ActivityType type){
+    Activity newActivity = new Activity(name, type);
+    ActivityList.add(newActivity);
   }
 
 }

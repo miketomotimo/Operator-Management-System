@@ -89,7 +89,6 @@ public class OperatorManagementSystem {
       }
     }
 
-
   }
 
 
@@ -161,19 +160,36 @@ public class OperatorManagementSystem {
 
 
 
-
-
-
-
-
-
-
   public void viewActivities(String operatorId) {
     // TODO implement
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
-    // TODO implement
+    
+    // check if length of activityName is 3 or more
+    if(activityName.length() < 3){
+      System.out.println(MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.getMessage(activityName));
+      return;
+    }
+    
+    // -----------------
+    // Activity Creation
+    // -----------------
+
+    // search operator with matching ID
+    for(Operator operator : OperatorList){
+      // if the current operator's Id and the operatorId parameter matches
+      if(operator.getID().equals(operatorId)){
+        operator.addActivity(activityName, Types.ActivityType.fromString(activityType));
+
+        // print message
+        System.out.println(MessageCli.ACTIVITY_CREATED.getMessage());
+
+      }
+    }
+
+
+
   }
 
   public void searchActivities(String keyword) {
