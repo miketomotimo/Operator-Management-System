@@ -161,7 +161,7 @@ public class OperatorManagementSystem {
 
 
   public void viewActivities(String operatorId) {
-    // TODO implement
+    
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
@@ -177,13 +177,19 @@ public class OperatorManagementSystem {
     // -----------------
 
     // search operator with matching ID
+    int size; Activity newActivity; String typeName;
     for(Operator operator : OperatorList){
       // if the current operator's Id and the operatorId parameter matches
       if(operator.getID().equals(operatorId)){
         operator.addActivity(activityName, Types.ActivityType.fromString(activityType));
+        
+        // get that created activity from operator
+        size = operator.getActivities().size();
+        newActivity = operator.getActivities().get(size - 1); // get the last element of the operator's activities
+        typeName = newActivity.getType().getName();
 
         // print message
-        System.out.println(MessageCli.ACTIVITY_CREATED.getMessage());
+        System.out.println(MessageCli.ACTIVITY_CREATED.getMessage(activityName, newActivity.getName(), typeName, operator.getName()));
 
       }
     }

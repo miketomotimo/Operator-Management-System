@@ -40,8 +40,15 @@ public class Operator {
 
   // add an activity to an operator 
   public void addActivity(String name, Types.ActivityType type){
-    Activity newActivity = new Activity(name, type);
+    // get amount of activities tied to an operator and add by 1, as the id starts at 1
+    int idNum = this.ActivityList.size() + 1;
+    Activity newActivity = new Activity(name, type, idNum, id);
     ActivityList.add(newActivity);
   }
+
+  public ArrayList<Activity> getActivities(){
+    return ActivityList;
+  }
+
 
 }
