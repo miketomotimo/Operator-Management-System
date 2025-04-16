@@ -18,11 +18,18 @@ public class OperatorManagementSystem {
   /// * will print all created operators.
   /// -------------------------------------------
   public void searchOperators(String keyword) {
-    String operatorName, locName, ID; // parameters used to store attributes of Operators
+    String operatorName; // parameters used to store attributes of Operators
     String operatorEngName, operatorTeReoName;
+    ArrayList<Operator> MatchingOperators = new ArrayList<Operator>(); 
 
     // remove trailing spaces in keyword
     keyword = keyword.trim().toLowerCase();
+
+    // if there are no operators made yet 
+    if(OperatorList.size() == 0){
+      System.out.println(MessageCli.OPERATORS_FOUND.getMessage("are","no","s","."));
+      return; // end method
+    }
   
     /// -------------------
     /// Print all operators
@@ -32,15 +39,7 @@ public class OperatorManagementSystem {
       System.out.println(Helper.makeOperatorIntroMessage(OperatorList.size()));
 
       // print all entries
-      for(Operator operator : OperatorList){
-        // get relevant attributes of operator
-        operatorName = operator.getName();
-        ID = operator.getID();
-        locName = Helper.locFormat(operator.getLocation().getNameEnglish(), operator.getLocation().getNameTeReo());
-        
-        // print message with template
-        System.out.println(MessageCli.OPERATOR_ENTRY.getMessage(operatorName, ID, locName));
-      }
+      Helper.printAllOperators(OperatorList);
     }
 
     /// --------------------
@@ -48,7 +47,6 @@ public class OperatorManagementSystem {
     /// --------------------
     else{
       Types.Location location = Helper.setLocation(keyword);// turn keyword into location object
-      int matches = 0; // amount of operators that fulfill the criteria
 
       // iterate through all operator in OperatorList and see if it matches location
       for(Operator operator : OperatorList){
@@ -59,35 +57,15 @@ public class OperatorManagementSystem {
 
         // if the location match or operatorName/location names contains keyword
         if(operator.getLocation().equals(location) || operatorName.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword)){
-          matches++;
+          MatchingOperators.add(operator);
         }
       }  
       
       // introductory message
-      System.out.println(Helper.makeOperatorIntroMessage(matches));
+      System.out.println(Helper.makeOperatorIntroMessage(MatchingOperators.size()));
 
       // print all entries
-      if(matches > 0){
-        
-        for(Operator operator : OperatorList){
-          // retrieve operator's name, location english name, and location te reo name
-          operatorEngName = operator.getLocation().getNameEnglish().toLowerCase();
-          operatorTeReoName = operator.getLocation().getNameTeReo().toLowerCase();
-          operatorName = operator.getName().toLowerCase();
-          
-          // if the location match or operatorName/location names contains keyword
-          if(operator.getLocation().equals(location) || operatorName.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword)){
-            operatorName = operator.getName(); // get name of operator with proper case
-            ID = operator.getID(); // retrieve ID
-
-            // checks if locName should print both english and te reo names or just one
-            locName = Helper.locFormat(operator.getLocation().getNameEnglish(), operator.getLocation().getNameTeReo());
-            
-            // print formatted message
-            System.out.println(MessageCli.OPERATOR_ENTRY.getMessage(operatorName, ID, locName));
-          }
-        }
-      }
+      Helper.printAllOperators(MatchingOperators);
     }
 
   }
@@ -243,7 +221,7 @@ public class OperatorManagementSystem {
   /// * will print all created activities. Does not ignore macrons.
   /// -------------------------------------------
   public void searchActivities(String keyword) {
-    String name, type, id, operatorName, operatorEngName, operatorTeReoName;
+    String name, type, operatorEngName, operatorTeReoName;
     Operator operator;
     ArrayList<Activity> matchingActivities = new ArrayList<Activity>();
 

@@ -136,4 +136,17 @@ public class Helper {
     }
   }
 
+  public static void printAllOperators(ArrayList<Operator> OperatorList){
+    String operatorName, ID, locName;
+    for(Operator operator : OperatorList){
+      // get relevant attributes of operator
+      operatorName = operator.getName();
+      ID = operator.getID();
+      locName = Helper.locFormat(operator.getLocation().getNameEnglish(), operator.getLocation().getNameTeReo());
+      
+      // print message with template
+      System.out.println(MessageCli.OPERATOR_ENTRY.getMessage(operatorName, ID, locName));
+    }
+  }
+
 }
