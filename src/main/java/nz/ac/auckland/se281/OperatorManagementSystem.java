@@ -3,8 +3,9 @@ import java.util.ArrayList;
 
 public class OperatorManagementSystem {
 
-  // store all instances across method calls
-  ArrayList<Operator> OperatorList = new ArrayList<Operator>();
+  
+  ArrayList<Operator> OperatorList = new ArrayList<Operator>(); // store all Operators
+  ArrayList<Activity> ActivityList = new ArrayList<Activity>(); // store all Activities
   
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
@@ -93,15 +94,13 @@ public class OperatorManagementSystem {
 
 
 
-
+  /// -------------------------
+  /// Check Operator Validity
+  /// - operatorName must be at least 3 characters.
+  /// - location must be in the Types.Location enum, 
+  /// case insensitive, using Te Reo or English, or abbreviations.
+  /// -------------------------
   public void createOperator(String operatorName, String location) {    
-    
-    /// -------------------------
-    /// Check Operator Validity
-    /// - operatorName must be at least 3 characters.
-    /// - location must be in the Types.Location enum, case insensitive, using Te Reo or English, or abbreviations.
-    /// -------------------------
-    
     // ensure that operatorName is at least 3 characters and not null
     if(operatorName.length() < 3){
       // print message
@@ -152,7 +151,6 @@ public class OperatorManagementSystem {
       }
     }
     
-    
     // Create Operator
     Operator createdOperator = new Operator(operatorName, loc, id);
     OperatorList.add(createdOperator);  
@@ -160,8 +158,12 @@ public class OperatorManagementSystem {
 
 
 
+  /// ----------------------------------
+  /// Show all activities of an operator
+  /// ----------------------------------
   public void viewActivities(String operatorId) {
     ArrayList<Activity> activities;
+    String name, id, typeName;
     // iterate through all operators if any matches the given id
     for(Operator operator : OperatorList){
       if(operator.getID().equals(operatorId)){
@@ -171,7 +173,7 @@ public class OperatorManagementSystem {
         // if there are no activities, stop method and print message
         System.out.println(Helper.makeActivityIntroMessage(activities.size()));
 
-        String name, id, typeName;
+        
         // print out all activities on the operator
         for(Activity activity : activities){
           // attributes of an activity
@@ -217,6 +219,9 @@ public class OperatorManagementSystem {
         newActivity = operator.getActivities().get(size - 1); // get the last element of the operator's activities
         typeName = newActivity.getType().getName();
 
+        // add newActivity to ActivityList
+        ActivityList.add(newActivity);
+
         // print message
         System.out.println(MessageCli.ACTIVITY_CREATED.getMessage(activityName, newActivity.getID(), typeName, operator.getName()));
 
@@ -230,8 +235,66 @@ public class OperatorManagementSystem {
 
   }
 
+  
+  
+  /// -------------------------------------------
+  /// Search all Activities using keyword as a filter.
+  /// keyword is a name of LOCATION, TYPE of activity, NAME of activity, or *.
+  /// * will print all created activities. Does not ignore macrons.
+  /// -------------------------------------------
   public void searchActivities(String keyword) {
-    // TODO implement
+    String name, type, id, operatorName, operatorEngName, operatorTeReoName;
+    Operator operator;
+    ArrayList<Activity> matchingActivities = new ArrayList<Activity>();
+
+    // case insensitive, ignore trailing spaces, does not ignore accents
+    keyword = keyword.trim().toLowerCase();
+
+    // if no activities have been created yet
+    if(ActivityList.size() == 0){
+      System.out.println(MessageCli.ACTIVITIES_FOUND.getMessage("are","no","ies","."));
+      return; // immediately end method
+    }
+    
+    /// --------------------
+    /// print all activities
+    /// --------------------
+    if(keyword.equals("*")){
+      // print intro message
+      System.out.println(Helper.makeActivityIntroMessage(ActivityList.size()));
+
+      // print all entries
+      Helper.printAllActivities(ActivityList, OperatorList);
+    }
+
+    /// -------------------
+    /// if keyword is not *
+    /// -------------------
+    else{
+      // check amount of activities match
+      for(Activity activity : ActivityList){
+        // all activity properties
+        name = activity.getName().toLowerCase();
+        type = activity.getType().toString().toLowerCase();
+        operator = Helper.retrieveActivitiesOperator(activity.getID(), OperatorList);
+        operatorEngName = operator.getLocation().getNameEnglish().toLowerCase();
+        operatorTeReoName = operator.getLocation().getNameTeReo().toLowerCase();
+
+
+        if(name.contains(keyword) || type.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword)){
+          matchingActivities.add(activity);
+        }
+        
+      }
+      
+      // print intro message 
+      System.out.println(Helper.makeActivityIntroMessage(matchingActivities.size()));
+
+      // print all activities in matchingActivity
+      Helper.printAllActivities(matchingActivities, OperatorList);
+    }
+
+
   }
 
   public void addPublicReview(String activityId, String[] options) {

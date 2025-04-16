@@ -1,4 +1,5 @@
 package nz.ac.auckland.se281;
+import java.util.ArrayList;
 
 public class Helper {
   
@@ -98,13 +99,41 @@ public class Helper {
       introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("are", Integer.toString(amount), "ies", ":");
     }
     else if(amount == 1){ // in case of only 1 operator found
-      introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("is","1", "", ":");
+      introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("is","1", "y", ":");
     }
-    else{ introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("are","no","s","."); } 
+    else{ introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("are","no","ies","."); } 
 
     return introMessage;
   }
 
-  
+  public static Operator retrieveActivitiesOperator(String activityId, ArrayList<Operator> OperatorList){
+    String operatorId;
+    // iterate through all operators that matches the id
+    for(Operator operator : OperatorList){
+      // retrieve operator's ID
+      operatorId = operator.getID();
+
+      if(activityId.contains(operatorId)){
+        return operator;
+      }
+    }
+    
+    return null;
+  }
+
+  public static void printAllActivities(ArrayList<Activity> ActivityList, ArrayList<Operator> OperatorList){
+    String name, type, id, operatorName;
+    for(Activity activity : ActivityList){
+      // all activity properties
+      name = activity.getName();
+      type = activity.getType().toString();
+      id = activity.getID();
+      // retrieve operator name tied to the activity
+      operatorName = Helper.retrieveActivitiesOperator(id, OperatorList).getName();
+
+      // print message
+      System.out.println(MessageCli.ACTIVITY_ENTRY.getMessage(name, id, type, operatorName));
+    }
+  }
 
 }
