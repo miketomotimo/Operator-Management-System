@@ -28,7 +28,7 @@ public class OperatorManagementSystem {
     /// -------------------
     if(keyword.equals("*") && OperatorList.size() > 0){
       // print initial message 
-      System.out.println(Helper.makeIntroMessage(OperatorList.size()));
+      System.out.println(Helper.makeOperatorIntroMessage(OperatorList.size()));
 
       // print all entries
       for(Operator operator : OperatorList){
@@ -63,7 +63,7 @@ public class OperatorManagementSystem {
       }  
       
       // introductory message
-      System.out.println(Helper.makeIntroMessage(matches));
+      System.out.println(Helper.makeOperatorIntroMessage(matches));
 
       // print all entries
       if(matches > 0){
@@ -161,8 +161,37 @@ public class OperatorManagementSystem {
 
 
   public void viewActivities(String operatorId) {
-    
+    ArrayList<Activity> activities;
+    // iterate through all operators if any matches the given id
+    for(Operator operator : OperatorList){
+      if(operator.getID().equals(operatorId)){
+        // show all activities of that operator
+        activities = operator.getActivities(); // retrieve array list of activities tied to that operator
+
+        // if there are no activities, stop method and print message
+        System.out.println(Helper.makeActivityIntroMessage(activities.size()));
+
+        String name, id, typeName;
+        // print out all activities on the operator
+        for(Activity activity : activities){
+          // attributes of an activity
+          name = activity.getName();
+          id = activity.getID();
+          typeName = activity.getType().toString();
+          
+          // print formatted message
+          System.out.println(MessageCli.ACTIVITY_ENTRY.getMessage(name, id, typeName, operator.getName()));
+        }
+        
+        return;
+      }
+    }
+
+    // no operators found
+    System.out.println(MessageCli.OPERATOR_NOT_FOUND.getMessage(operatorId));
   }
+
+
 
   public void createActivity(String activityName, String activityType, String operatorId) {
     
@@ -189,12 +218,15 @@ public class OperatorManagementSystem {
         typeName = newActivity.getType().getName();
 
         // print message
-        System.out.println(MessageCli.ACTIVITY_CREATED.getMessage(activityName, newActivity.getName(), typeName, operator.getName()));
+        System.out.println(MessageCli.ACTIVITY_CREATED.getMessage(activityName, newActivity.getID(), typeName, operator.getName()));
 
+        // stop method
+        return;
       }
     }
 
-
+    // if no matching operator id is found, print message
+    System.out.println(MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.getMessage(operatorId));
 
   }
 

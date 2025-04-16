@@ -73,7 +73,7 @@ public class Helper {
   }
 
 
-  public static String makeIntroMessage(int amount){
+  public static String makeOperatorIntroMessage(int amount){
     // amount is either Operator.size(), or matches
     String introMessage;
 
@@ -88,4 +88,23 @@ public class Helper {
 
     return introMessage;
   }
+
+  public static String makeActivityIntroMessage(int amount){
+    // amount is either Operator.size(), or matches
+    String introMessage;
+
+    // introductory message
+    if(amount > 1){
+      introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("are", Integer.toString(amount), "s", ":");
+    }
+    else if(amount == 1){ // in case of only 1 operator found
+      introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("is","1", "", ":");
+    }
+    else{ introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("are","no","s","."); } 
+
+    return introMessage;
+  }
+
+  
+
 }
