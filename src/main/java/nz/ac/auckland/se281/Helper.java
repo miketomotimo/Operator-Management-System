@@ -95,7 +95,7 @@ public class Helper {
 
     // introductory message
     if(amount > 1){
-      introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("are", Integer.toString(amount), "s", ":");
+      introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("are", Integer.toString(amount), "ies", ":");
     }
     else if(amount == 1){ // in case of only 1 operator found
       introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("is","1", "", ":");
