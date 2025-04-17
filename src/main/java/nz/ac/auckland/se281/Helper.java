@@ -137,6 +137,19 @@ public class Helper {
     return null;
   }
 
+  public static Activity findMatchingActivity(String activityId, ArrayList<Activity> ActivityList){
+
+    // find activity through activityId
+    for(Activity activity : ActivityList){
+      if(activity.getID().equalsIgnoreCase(activityId)){
+        return activity;
+      }
+    }
+
+    // no activities match the activityId
+    return null;
+  }
+
   public static void printAllActivities(ArrayList<Activity> ActivityList, ArrayList<Operator> OperatorList){
     String name, type, id, operatorName;
     for(Activity activity : ActivityList){
@@ -162,6 +175,42 @@ public class Helper {
       
       // print message with template
       System.out.println(MessageCli.OPERATOR_ENTRY.getMessage(operatorName, ID, locName));
+    }
+  }
+
+  public static void printAllReviews(ArrayList<Review> ReviewList){
+    String ReviewerName, ID, comment, type, rating;
+    PublicReview publicReview; PrivateReview privateReview;
+    for(Review review: ReviewList){
+      // get relevant attributes of review
+      ReviewerName = review.getName();
+      rating = review.getRating();
+      ID = review.getID();
+      comment = review.getComment();
+
+      // print entry
+      if(review instanceof PublicReview){
+        publicReview = (PublicReview) review; // cast review to type PublicReview
+        
+        // print entry header
+        if(publicReview.getAnonimity().equals("y")){
+          System.out.println(MessageCli.REVIEW_ENTRY_HEADER.getMessage(rating, "5", "Public", ID, "Anonymous"));
+        }
+        else{
+          // print name if anonymous is 'n'
+          System.out.println(MessageCli.REVIEW_ENTRY_HEADER.getMessage(rating, "5", "Public", ID, ReviewerName));
+        }
+
+        // print comment with format
+        System.out.println(MessageCli.REVIEW_ENTRY_REVIEW_TEXT.getMessage(comment));
+      }
+      else if(review instanceof PrivateReview){
+        
+      }
+      // else if(review instanceof ExpertReview){
+
+      // }
+      
     }
   }
 

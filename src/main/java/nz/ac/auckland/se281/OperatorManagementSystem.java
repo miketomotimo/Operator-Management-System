@@ -283,21 +283,24 @@ public class OperatorManagementSystem {
     }
   }
 
+  /// --------------------------------------------------------------------
+  /// REVIEWS are made by users on activities of an operator. They include:
+  /// Reviewer's name, rating, comment, review type.
+  /// A review's ID is the activity's ID with an added -R<NUM> at the end.
+  /// ---------------------------------------------------------------------
 
+
+  /// --------------------------------------------------------------
+  /// PUBLIC REVIEW are visible to everyone, the reviewer's name can
+  /// be kept anonymous. Can be ENDORSED by administrators.
+  /// --------------------------------------------------------------
   public void addPublicReview(String activityId, String[] options) {
     /// options array include:
     /// [0] = name, [1] = anonimity, [2] = rating,  [3] = comment
-    Activity matchingActivity = null;
+    Activity matchingActivity = Helper.findMatchingActivity(activityId, ActivityList);
     int reviewId;
     String actId; // proper activity id with correct case, in case activityId parameter has incorrect case
     
-    // find activity through activityId
-    for(Activity activity : ActivityList){
-      if(activity.getID().equalsIgnoreCase(activityId)){
-        matchingActivity = activity;
-      }
-    }
-
     // if invalid ID
     if(matchingActivity == null){
       // print message
@@ -308,27 +311,80 @@ public class OperatorManagementSystem {
     // amount of reviews in the matching activity + 1 is the ID for the review
     reviewId = matchingActivity.getReviews().size() + 1;
     actId = matchingActivity.getID();
-    PublicReview newReview = new PublicReview(options[0], Integer.parseInt(options[2]), options[3], options[1], actId, reviewId);
+    PublicReview newReview = new PublicReview(options[0], options[2], options[3], actId, reviewId, options[1]);
 
-    // tie review to an activity
-    matchingActivity.getReviews().size();
-
-    // add review to ReviewList
+    // add review to ReviewList and activity
     ReviewList.add(newReview);
+    matchingActivity.addReview(newReview);
 
     // print message
     System.out.println(MessageCli.REVIEW_ADDED.getMessage("Public", newReview.getID(), matchingActivity.getName()));
-
   }
 
 
+
+
+  /// ------------------------------------------------
+  /// PRIVATE REVIEWS are only visible to the opertor
+  /// Includes reviewer's EMAIL and FOLLOW-UP request.
+  /// ------------------------------------------------
   public void addPrivateReview(String activityId, String[] options) {
-    // TODO implement
+    /// options array include:
+    /// [0] = name, [1] = email, [2] = rating,  [3] = comment, [4] = follow-up request
+    Activity matchingActivity = Helper.findMatchingActivity(activityId, ActivityList);
+    int reviewId;
+    String actId;
+
+    // if invalid ID
+    if(matchingActivity == null){
+      // print message
+      System.out.println(MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.getMessage(activityId));
+      return;
+    }
+    
+    // add review
+    reviewId = matchingActivity.getReviews().size() + 1;
+    actId = matchingActivity.getID();
+    PrivateReview newReview = new PrivateReview(options[0], options[2], options[3], actId, reviewId, options[1], options[4]);
+
+    // add review to ReviewList and activity
+    ReviewList.add(newReview);
+    matchingActivity.addReview(newReview);
+
+    // print out message 
+    System.out.println(MessageCli.REVIEW_ADDED.getMessage("Private", newReview.getID(), matchingActivity.getName()));
   }
+
+
 
   public void addExpertReview(String activityId, String[] options) {
-    // TODO implement
+    /// options array include:
+    /// [0] = name, [1] = rating, [2] = comment,  [3] = recommend
+    Activity matchingActivity = Helper.findMatchingActivity(activityId, ActivityList);
+    int reviewId;
+    String actId;
+
+    // if invalid ID
+    if(matchingActivity == null){
+      // print message
+      System.out.println(MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.getMessage(activityId));
+      return;
+    }
+    
+    // add review
+    reviewId = matchingActivity.getReviews().size() + 1;
+    actId = matchingActivity.getID();
+    ExpertReview newReview = new ExpertReview(options[0], options[1], options[2], actId, reviewId, options[3]);
+
+    // add review to ReviewList and activity
+    ReviewList.add(newReview);
+    matchingActivity.addReview(newReview);
+
+    // print out message 
+    System.out.println(MessageCli.REVIEW_ADDED.getMessage("Expert", newReview.getID(), matchingActivity.getName()));
   }
+
+
 
   /// ---------------------------------------------
   /// Displays ALL reviews for a specified activity
@@ -355,7 +411,7 @@ public class OperatorManagementSystem {
     System.out.println(Helper.makeReviewIntroMessage(reviews.size(), matchingActivity.getName()));
 
     // print all reviews
-    
+    Helper.printAllReviews(reviews);
   }
 
   public void endorseReview(String reviewId) {
