@@ -541,8 +541,8 @@ public class OperatorManagementSystem {
       teReoName = loc.getNameTeReo();
       locFormat = Helper.locFormat(engName, teReoName);
       
-      // if no activities in a location has any reviews (AKA index in topActivities is still null)
-      if(topActivities.get(i) == null){
+      // if no activities in a location has any reviews (AKA index in topActivities is 0
+      if(topActivities.get(i).averageRating() == 0){
         System.out.println(MessageCli.NO_REVIEWED_ACTIVITIES.getMessage(locFormat)); // print message
         continue; // skip to the next loop iteration
       }
