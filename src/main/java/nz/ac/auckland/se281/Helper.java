@@ -272,4 +272,22 @@ public class Helper {
     }
   }
 
+  public static Activity compareAvgRatings(Activity currentHighest, Activity currentActivity){
+    // if currentHighest is null, make currentActivity the highest by default
+    if(currentHighest == null){
+      return currentActivity;
+    }
+
+    // averaged ratings
+    int highestScore = currentHighest.averageRating();
+    int activityScore = currentActivity.averageRating();
+
+    if(activityScore > highestScore){ // what happens in a tie?
+      return currentActivity;
+    }
+
+    // if currentActivity's score does not beat currentHighest
+    return currentHighest;
+  }
+
 }

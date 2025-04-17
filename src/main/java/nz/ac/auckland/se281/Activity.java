@@ -31,7 +31,6 @@ public class Activity {
 
   // add review to reviewlist
   public void addReview(Review review){
-    
     reviewList.add(review);
   }
 

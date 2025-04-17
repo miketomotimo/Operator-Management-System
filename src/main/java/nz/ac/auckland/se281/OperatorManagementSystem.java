@@ -1,5 +1,6 @@
 package nz.ac.auckland.se281;
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class OperatorManagementSystem {
 
@@ -500,19 +501,58 @@ public class OperatorManagementSystem {
   /// Only take into account PUBLIC and EXPERT reviews.
   /// ----------------------------------------------------
   public void displayTopActivities() {
-    // Stores the top reviewed activity of each location
-    Activity topAuckland = null;
-    Activity topHamilton = null;
-    Activity topTauranga = null;
-    Activity topTaupo = null;
-    Activity topWellington = null;
-    Activity topNelson = null;
-    Activity topChristchurch = null;
-    Activity topDunedin = null;
+    /// -----------------------------------------------------------------------------
+    /// Stores the top reviewed activity of each location
+    /// create an array list that stores the top activities based on location:
+    /// [0] = Auckland, [1] = Hamilton, [2] = Tauranga, [3] = Taupo, [4] = Wellington
+    /// [5] = Nelson, [6] = Christchurch, [7] = Dunedin
+    /// ------------------------------------------------------------------------------
+    ArrayList<Activity> topActivities = new ArrayList<Activity>(Collections.nCopies(8,null));
+    // other variables
+    Operator operator; Types.Location location; 
+    int i = 0; // iterator used to index topActivities arrayList
+    String engName, teReoName, locFormat, activityName, averagedRating;
 
     // for loop over all activities
     for(Activity activity : activityList){
-      
+      // through activity's ID, we obtain the operator tied to it
+      operator = Helper.retrieveActivitiesOperator(activity.getID(), operatorList);
+
+      // through the operator, we obtain the location object
+      location = operator.getLocation();
+
+      // compare with previously iterated activities in that location
+      switch(location){
+        case Types.Location.AKL -> topActivities.set(0, Helper.compareAvgRatings(topActivities.get(0), activity));
+        case Types.Location.HLZ -> topActivities.set(1, Helper.compareAvgRatings(topActivities.get(1), activity));
+        case Types.Location.TRG -> topActivities.set(2, Helper.compareAvgRatings(topActivities.get(2), activity));
+        case Types.Location.TUO -> topActivities.set(3, Helper.compareAvgRatings(topActivities.get(3), activity));
+        case Types.Location.WLG -> topActivities.set(4, Helper.compareAvgRatings(topActivities.get(4), activity));
+        case Types.Location.NSN -> topActivities.set(5, Helper.compareAvgRatings(topActivities.get(5), activity));
+        case Types.Location.CHC -> topActivities.set(6, Helper.compareAvgRatings(topActivities.get(6), activity));
+        case Types.Location.DUD -> topActivities.set(7, Helper.compareAvgRatings(topActivities.get(7), activity));
+      }
     }
+    // iterate through all locations enum
+
+    for(Types.Location loc : Types.Location.values()){
+      // get location format
+      engName = loc.getNameEnglish();
+      teReoName = loc.getNameTeReo();
+      locFormat = Helper.locFormat(engName, teReoName);
+      
+      // if no activities in a location has any reviews (AKA index in topActivities is still null)
+      if(topActivities.get(i) == null){
+        System.out.println(MessageCli.NO_REVIEWED_ACTIVITIES.getMessage(locFormat)); // print message
+        continue; // skip to the next loop iteration
+      }
+
+      // if there is a top ranked activity
+      activityName = topActivities.get(i).getName(); // get name of activity
+      averagedRating = Integer.toString(topActivities.get(i).averageRating()); // get avg rating and convert to string
+      System.out.println(MessageCli.TOP_ACTIVITY.getMessage(locFormat, activityName, averagedRating));
+
+      i++; // increment iterator
+    }    
   }
 }
