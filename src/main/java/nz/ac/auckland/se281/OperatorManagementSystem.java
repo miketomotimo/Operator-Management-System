@@ -312,6 +312,7 @@ public class OperatorManagementSystem {
     // amount of reviews in the matching activity + 1 is the ID for the review
     reviewId = matchingActivity.getReviews().size() + 1;
     actId = matchingActivity.getID();
+    options[2] = Integer.toString(Helper.ratingLimits(Integer.parseInt(options[2]))); // make sure limit is between 1-5
     PublicReview newReview = new PublicReview(options[0], options[2], options[3], actId, reviewId, options[1]);
 
     // add review to reviewList and activity
@@ -346,6 +347,7 @@ public class OperatorManagementSystem {
     // add review
     reviewId = matchingActivity.getReviews().size() + 1;
     actId = matchingActivity.getID();
+    options[2] = Integer.toString(Helper.ratingLimits(Integer.parseInt(options[2]))); // make sure limit is between 1-5
     PrivateReview newReview = new PrivateReview(options[0], options[2], options[3], actId, reviewId, options[1], options[4]);
 
     // add review to reviewList and activity
@@ -380,6 +382,7 @@ public class OperatorManagementSystem {
     // add review
     reviewId = matchingActivity.getReviews().size() + 1;
     actId = matchingActivity.getID();
+    options[1] = Integer.toString(Helper.ratingLimits(Integer.parseInt(options[1]))); // make sure limit is between 1-5
     ExpertReview newReview = new ExpertReview(options[0], options[1], options[2], actId, reviewId, options[3]);
 
     // add review to reviewList and activity
@@ -542,7 +545,7 @@ public class OperatorManagementSystem {
       locFormat = Helper.locFormat(engName, teReoName);
       
       // if no activities in a location has any reviews (AKA index in topActivities is 0
-      if(topActivities.get(i).averageRating() == 0){
+      if(topActivities.get(i).averageRating() == 0 || topActivities.get(i) == null){
         System.out.println(MessageCli.NO_REVIEWED_ACTIVITIES.getMessage(locFormat)); // print message
         continue; // skip to the next loop iteration
       }

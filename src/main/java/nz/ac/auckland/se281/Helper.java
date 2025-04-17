@@ -290,4 +290,15 @@ public class Helper {
     return currentHighest;
   }
 
+  public static int ratingLimits(int rating){
+    if(rating > 5){
+      return 5;
+    }
+    else if(rating < 1){
+      return 1;
+    }
+
+    return rating;
+  }
+
 }
