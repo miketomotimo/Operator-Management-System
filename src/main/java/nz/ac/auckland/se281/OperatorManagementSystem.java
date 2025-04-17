@@ -6,6 +6,7 @@ public class OperatorManagementSystem {
   
   ArrayList<Operator> OperatorList = new ArrayList<Operator>(); // store all Operators
   ArrayList<Activity> ActivityList = new ArrayList<Activity>(); // store all Activities
+  ArrayList<Review> ReviewList = new ArrayList<Review>(); // store all reviews
   
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
@@ -19,7 +20,7 @@ public class OperatorManagementSystem {
   /// -------------------------------------------
   public void searchOperators(String keyword) {
     String operatorName; // parameters used to store attributes of Operators
-    String operatorEngName, operatorTeReoName;
+    String operatorEngName, operatorTeReoName, locAbbreviation;
     ArrayList<Operator> MatchingOperators = new ArrayList<Operator>(); 
 
     // remove trailing spaces in keyword
@@ -53,10 +54,11 @@ public class OperatorManagementSystem {
         // retrieve operator's name, location english name, and location te reo name
         operatorEngName = operator.getLocation().getNameEnglish().toLowerCase();
         operatorTeReoName = operator.getLocation().getNameTeReo().toLowerCase();
+        locAbbreviation = operator.getLocation().getLocationAbbreviation().toLowerCase();
         operatorName = operator.getName().toLowerCase();
 
         // if the location match or operatorName/location names contains keyword
-        if(operator.getLocation().equals(location) || operatorName.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword)){
+        if(operator.getLocation().equals(location) || operatorName.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword) || locAbbreviation.contains(keyword)){
           MatchingOperators.add(operator);
         }
       }  
@@ -79,6 +81,8 @@ public class OperatorManagementSystem {
   /// case insensitive, using Te Reo or English, or abbreviations.
   /// -------------------------
   public void createOperator(String operatorName, String location) {    
+    operatorName = operatorName.trim();
+    
     // ensure that operatorName is at least 3 characters and not null
     if(operatorName.length() < 3){
       // print message
@@ -174,7 +178,10 @@ public class OperatorManagementSystem {
 
 
   public void createActivity(String activityName, String activityType, String operatorId) {
-    
+    // remove trailing spaces
+    activityName = activityName.trim(); 
+    operatorId = operatorId.trim();
+
     // check if length of activityName is 3 or more
     if(activityName.length() < 3){
       System.out.println(MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.getMessage(activityName));
@@ -221,7 +228,7 @@ public class OperatorManagementSystem {
   /// * will print all created activities. Does not ignore macrons.
   /// -------------------------------------------
   public void searchActivities(String keyword) {
-    String name, type, operatorEngName, operatorTeReoName;
+    String name, type, operatorEngName, operatorTeReoName, locAbbreviation;
     Operator operator;
     ArrayList<Activity> matchingActivities = new ArrayList<Activity>();
 
@@ -254,12 +261,15 @@ public class OperatorManagementSystem {
         // all activity properties
         name = activity.getName().toLowerCase();
         type = activity.getType().toString().toLowerCase();
+        
+        // get english, te reo, and abbreviation of the operator's location
         operator = Helper.retrieveActivitiesOperator(activity.getID(), OperatorList);
         operatorEngName = operator.getLocation().getNameEnglish().toLowerCase();
         operatorTeReoName = operator.getLocation().getNameTeReo().toLowerCase();
+        locAbbreviation = operator.getLocation().getLocationAbbreviation().toLowerCase();
 
-
-        if(name.contains(keyword) || type.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword)){
+        // if keyword is present, add activity to matchingActivities
+        if(name.contains(keyword) || type.contains(keyword) || operatorEngName.contains(keyword) || operatorTeReoName.contains(keyword) || locAbbreviation.contains(keyword)){
           matchingActivities.add(activity);
         }
         
@@ -271,13 +281,46 @@ public class OperatorManagementSystem {
       // print all activities in matchingActivity
       Helper.printAllActivities(matchingActivities, OperatorList);
     }
-
-
   }
+
 
   public void addPublicReview(String activityId, String[] options) {
-    // TODO implement
+    /// options array include:
+    /// [0] = name, [1] = anonimity, [2] = rating,  [3] = comment
+    Activity matchingActivity = null;
+    int reviewId;
+    String actId; // proper activity id with correct case, in case activityId parameter has incorrect case
+    
+    // find activity through activityId
+    for(Activity activity : ActivityList){
+      if(activity.getID().equalsIgnoreCase(activityId)){
+        matchingActivity = activity;
+      }
+    }
+
+    // if invalid ID
+    if(matchingActivity == null){
+      // print message
+      System.out.println(MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.getMessage(activityId));
+      return;
+    }
+
+    // amount of reviews in the matching activity + 1 is the ID for the review
+    reviewId = matchingActivity.getReviews().size() + 1;
+    actId = matchingActivity.getID();
+    PublicReview newReview = new PublicReview(options[0], Integer.parseInt(options[2]), options[3], options[1], actId, reviewId);
+
+    // tie review to an activity
+    matchingActivity.getReviews().size();
+
+    // add review to ReviewList
+    ReviewList.add(newReview);
+
+    // print message
+    System.out.println(MessageCli.REVIEW_ADDED.getMessage("Public", newReview.getID(), matchingActivity.getName()));
+
   }
+
 
   public void addPrivateReview(String activityId, String[] options) {
     // TODO implement
@@ -287,8 +330,32 @@ public class OperatorManagementSystem {
     // TODO implement
   }
 
+  /// ---------------------------------------------
+  /// Displays ALL reviews for a specified activity
+  /// Public, private, expert review included.
+  /// ---------------------------------------------
   public void displayReviews(String activityId) {
-    // TODO implement
+    Activity matchingActivity = null;
+    ArrayList<Review> reviews;
+    // check for valid activity id
+    for(Activity activity : ActivityList){
+      if(activity.getID().equalsIgnoreCase(activityId)){
+        matchingActivity = activity;
+      }
+    }
+
+    // if no valid activity found
+    if(matchingActivity == null){
+      System.out.println(MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.getMessage(activityId));
+      return;
+    }
+
+    // create intro message
+    reviews = matchingActivity.getReviews();
+    System.out.println(Helper.makeReviewIntroMessage(reviews.size(), matchingActivity.getName()));
+
+    // print all reviews
+    
   }
 
   public void endorseReview(String reviewId) {

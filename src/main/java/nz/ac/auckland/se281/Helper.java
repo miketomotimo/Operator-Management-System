@@ -75,7 +75,7 @@ public class Helper {
 
 
   public static String makeOperatorIntroMessage(int amount){
-    // amount is either Operator.size(), or matches
+    // amount is either OperatorList.size(), or matchingOperators.size()
     String introMessage;
 
     // introductory message
@@ -91,17 +91,33 @@ public class Helper {
   }
 
   public static String makeActivityIntroMessage(int amount){
-    // amount is either Operator.size(), or matches
+    // amount is either ActivityList.size(), or matchingActivities.size()
     String introMessage;
 
     // introductory message
     if(amount > 1){
       introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("are", Integer.toString(amount), "ies", ":");
     }
-    else if(amount == 1){ // in case of only 1 operator found
+    else if(amount == 1){ // in case of only 1 activity found
       introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("is","1", "y", ":");
     }
     else{ introMessage = MessageCli.ACTIVITIES_FOUND.getMessage("are","no","ies","."); } 
+
+    return introMessage;
+  }
+
+  public static String makeReviewIntroMessage(int amount, String activityId){
+    // amount is ReviewList.size()
+    String introMessage;
+
+    // introductory message
+    if(amount > 1){
+      introMessage = MessageCli.REVIEWS_FOUND.getMessage("are", Integer.toString(amount), "s", activityId);
+    }
+    else if(amount == 1){ // in case of only 1 review found
+      introMessage = MessageCli.REVIEWS_FOUND.getMessage("is","1", "", activityId);
+    }
+    else{ introMessage = MessageCli.REVIEWS_FOUND.getMessage("are","no","s", activityId); } 
 
     return introMessage;
   }
