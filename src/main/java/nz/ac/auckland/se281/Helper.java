@@ -150,6 +150,19 @@ public class Helper {
     return null;
   }
 
+  public static Review findMatchingReview(String reviewId, ArrayList<Review> ReviewList){
+
+    // find review through reviewId
+    for(Review review : ReviewList){
+      if(review.getID().equalsIgnoreCase(reviewId)){
+        return review;
+      }
+    }
+
+    // no reviews match the reviewId
+    return null;
+  }
+
   public static void printAllActivities(ArrayList<Activity> ActivityList, ArrayList<Operator> OperatorList){
     String name, type, id, operatorName;
     for(Activity activity : ActivityList){
@@ -179,16 +192,18 @@ public class Helper {
   }
 
   public static void printAllReviews(ArrayList<Review> ReviewList){
-    String ReviewerName, ID, comment, type, rating;
-    PublicReview publicReview; PrivateReview privateReview;
+    String ReviewerName, ID, comment, rating, images;
+    PublicReview publicReview; PrivateReview privateReview; ExpertReview expertReview;
     for(Review review: ReviewList){
       // get relevant attributes of review
       ReviewerName = review.getName();
       rating = review.getRating();
       ID = review.getID();
       comment = review.getComment();
-
-      // print entry
+      
+      /// --------------------
+      /// print public review
+      /// --------------------
       if(review instanceof PublicReview){
         publicReview = (PublicReview) review; // cast review to type PublicReview
         
@@ -203,13 +218,56 @@ public class Helper {
 
         // print comment with format
         System.out.println(MessageCli.REVIEW_ENTRY_REVIEW_TEXT.getMessage(comment));
-      }
-      else if(review instanceof PrivateReview){
-        
-      }
-      // else if(review instanceof ExpertReview){
 
-      // }
+        // print endorsement message
+        if(publicReview.getEndorsement().equals("y")){
+          System.out.println(MessageCli.REVIEW_ENTRY_ENDORSED.getMessage());
+        }
+      }
+      
+      /// --------------------
+      /// print private review
+      /// --------------------
+      else if(review instanceof PrivateReview){
+        privateReview = (PrivateReview) review; // cast review to type PrivateReview
+
+        // print entry header
+        System.out.println(MessageCli.REVIEW_ENTRY_HEADER.getMessage(rating, "5", "Private", ID, ReviewerName));
+        // print comment with format
+        System.out.println(MessageCli.REVIEW_ENTRY_REVIEW_TEXT.getMessage(comment));
+
+        // print follow up
+        if(privateReview.getFollowUp().equals("y")){
+          // print follow up message
+          System.out.println(MessageCli.REVIEW_ENTRY_FOLLOW_UP.getMessage(privateReview.getEmail()));
+        }
+        else{
+          System.out.println(MessageCli.REVIEW_ENTRY_RESOLVED.getMessage(privateReview.getResponse()));
+        }
+      }
+
+      /// --------------------
+      /// print expert review
+      /// --------------------
+      else if(review instanceof ExpertReview){
+        expertReview = (ExpertReview) review; // cast review to type ExpertReview
+
+        // print out entry header
+        System.out.println(MessageCli.REVIEW_ENTRY_HEADER.getMessage(rating, "5", "Expert", ID, ReviewerName));
+        // print comment with format
+        System.out.println(MessageCli.REVIEW_ENTRY_REVIEW_TEXT.getMessage(comment));
+
+        // if experts recommend
+        if(expertReview.getRecommendation().equals("y")){
+          System.out.println(MessageCli.REVIEW_ENTRY_RECOMMENDED.getMessage());
+        } // otherwise, print nothing else
+        
+        // if there are any images
+        images = expertReview.getImages();
+        if(!images.equals("")){
+          System.out.println(MessageCli.REVIEW_ENTRY_IMAGES.getMessage(images));
+        }
+      }
       
     }
   }

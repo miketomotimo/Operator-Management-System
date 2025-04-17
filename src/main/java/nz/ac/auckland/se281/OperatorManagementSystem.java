@@ -4,9 +4,9 @@ import java.util.ArrayList;
 public class OperatorManagementSystem {
 
   
-  ArrayList<Operator> OperatorList = new ArrayList<Operator>(); // store all Operators
-  ArrayList<Activity> ActivityList = new ArrayList<Activity>(); // store all Activities
-  ArrayList<Review> ReviewList = new ArrayList<Review>(); // store all reviews
+  ArrayList<Operator> operatorList = new ArrayList<Operator>(); // store all Operators
+  ArrayList<Activity> activityList = new ArrayList<Activity>(); // store all Activities
+  ArrayList<Review> reviewList = new ArrayList<Review>(); // store all reviews
   
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
@@ -27,7 +27,7 @@ public class OperatorManagementSystem {
     keyword = keyword.trim().toLowerCase();
 
     // if there are no operators made yet 
-    if(OperatorList.size() == 0){
+    if(operatorList.size() == 0){
       System.out.println(MessageCli.OPERATORS_FOUND.getMessage("are","no","s","."));
       return; // end method
     }
@@ -35,12 +35,12 @@ public class OperatorManagementSystem {
     /// -------------------
     /// Print all operators
     /// -------------------
-    if(keyword.equals("*") && OperatorList.size() > 0){
+    if(keyword.equals("*") && operatorList.size() > 0){
       // print initial message 
-      System.out.println(Helper.makeOperatorIntroMessage(OperatorList.size()));
+      System.out.println(Helper.makeOperatorIntroMessage(operatorList.size()));
 
       // print all entries
-      Helper.printAllOperators(OperatorList);
+      Helper.printAllOperators(operatorList);
     }
 
     /// --------------------
@@ -49,8 +49,8 @@ public class OperatorManagementSystem {
     else{
       Types.Location location = Helper.setLocation(keyword);// turn keyword into location object
 
-      // iterate through all operator in OperatorList and see if it matches location
-      for(Operator operator : OperatorList){
+      // iterate through all operator in operatorList and see if it matches location
+      for(Operator operator : operatorList){
         // retrieve operator's name, location english name, and location te reo name
         operatorEngName = operator.getLocation().getNameEnglish().toLowerCase();
         operatorTeReoName = operator.getLocation().getNameTeReo().toLowerCase();
@@ -101,10 +101,10 @@ public class OperatorManagementSystem {
     }
 
 
-    // detect if operator with same name and location already exists in OperatorList
+    // detect if operator with same name and location already exists in operatorList
     String locname; 
     // iterate through each element in operator
-    for(Operator operator : OperatorList){
+    for(Operator operator : operatorList){
       if(operator.getName().equals(operatorName) && operator.getLocation().equals(loc)){
         
         // format locname with loc format then print message 
@@ -125,8 +125,8 @@ public class OperatorManagementSystem {
     int id = 1; // ID number of created operator
     
     // get amount of previous operators established in the same location
-    if(OperatorList.size() > 0){
-      for(Operator instance: OperatorList){
+    if(operatorList.size() > 0){
+      for(Operator instance: operatorList){
         if(instance.getLocation().equals(loc)){
           id++;
         }
@@ -135,7 +135,7 @@ public class OperatorManagementSystem {
     
     // Create Operator
     Operator createdOperator = new Operator(operatorName, loc, id);
-    OperatorList.add(createdOperator);  
+    operatorList.add(createdOperator);  
   }
 
 
@@ -147,7 +147,7 @@ public class OperatorManagementSystem {
     ArrayList<Activity> activities;
     String name, id, typeName;
     // iterate through all operators if any matches the given id
-    for(Operator operator : OperatorList){
+    for(Operator operator : operatorList){
       if(operator.getID().equals(operatorId)){
         // show all activities of that operator
         activities = operator.getActivities(); // retrieve array list of activities tied to that operator
@@ -194,7 +194,7 @@ public class OperatorManagementSystem {
 
     // search operator with matching ID
     int size; Activity newActivity; String typeName;
-    for(Operator operator : OperatorList){
+    for(Operator operator : operatorList){
       // if the current operator's Id and the operatorId parameter matches
       if(operator.getID().equals(operatorId)){
         operator.addActivity(activityName, Types.ActivityType.fromString(activityType));
@@ -204,8 +204,8 @@ public class OperatorManagementSystem {
         newActivity = operator.getActivities().get(size - 1); // get the last element of the operator's activities
         typeName = newActivity.getType().getName();
 
-        // add newActivity to ActivityList
-        ActivityList.add(newActivity);
+        // add newActivity to activityList
+        activityList.add(newActivity);
 
         // print message
         System.out.println(MessageCli.ACTIVITY_CREATED.getMessage(activityName, newActivity.getID(), typeName, operator.getName()));
@@ -236,7 +236,7 @@ public class OperatorManagementSystem {
     keyword = keyword.trim().toLowerCase();
 
     // if no activities have been created yet
-    if(ActivityList.size() == 0){
+    if(activityList.size() == 0){
       System.out.println(MessageCli.ACTIVITIES_FOUND.getMessage("are","no","ies","."));
       return; // immediately end method
     }
@@ -246,10 +246,10 @@ public class OperatorManagementSystem {
     /// --------------------
     if(keyword.equals("*")){
       // print intro message
-      System.out.println(Helper.makeActivityIntroMessage(ActivityList.size()));
+      System.out.println(Helper.makeActivityIntroMessage(activityList.size()));
 
       // print all entries
-      Helper.printAllActivities(ActivityList, OperatorList);
+      Helper.printAllActivities(activityList, operatorList);
     }
 
     /// -------------------
@@ -257,13 +257,13 @@ public class OperatorManagementSystem {
     /// -------------------
     else{
       // check amount of activities match
-      for(Activity activity : ActivityList){
+      for(Activity activity : activityList){
         // all activity properties
         name = activity.getName().toLowerCase();
         type = activity.getType().toString().toLowerCase();
         
         // get english, te reo, and abbreviation of the operator's location
-        operator = Helper.retrieveActivitiesOperator(activity.getID(), OperatorList);
+        operator = Helper.retrieveActivitiesOperator(activity.getID(), operatorList);
         operatorEngName = operator.getLocation().getNameEnglish().toLowerCase();
         operatorTeReoName = operator.getLocation().getNameTeReo().toLowerCase();
         locAbbreviation = operator.getLocation().getLocationAbbreviation().toLowerCase();
@@ -279,7 +279,7 @@ public class OperatorManagementSystem {
       System.out.println(Helper.makeActivityIntroMessage(matchingActivities.size()));
 
       // print all activities in matchingActivity
-      Helper.printAllActivities(matchingActivities, OperatorList);
+      Helper.printAllActivities(matchingActivities, operatorList);
     }
   }
 
@@ -297,7 +297,7 @@ public class OperatorManagementSystem {
   public void addPublicReview(String activityId, String[] options) {
     /// options array include:
     /// [0] = name, [1] = anonimity, [2] = rating,  [3] = comment
-    Activity matchingActivity = Helper.findMatchingActivity(activityId, ActivityList);
+    Activity matchingActivity = Helper.findMatchingActivity(activityId, activityList);
     int reviewId;
     String actId; // proper activity id with correct case, in case activityId parameter has incorrect case
     
@@ -313,8 +313,8 @@ public class OperatorManagementSystem {
     actId = matchingActivity.getID();
     PublicReview newReview = new PublicReview(options[0], options[2], options[3], actId, reviewId, options[1]);
 
-    // add review to ReviewList and activity
-    ReviewList.add(newReview);
+    // add review to reviewList and activity
+    reviewList.add(newReview);
     matchingActivity.addReview(newReview);
 
     // print message
@@ -331,7 +331,7 @@ public class OperatorManagementSystem {
   public void addPrivateReview(String activityId, String[] options) {
     /// options array include:
     /// [0] = name, [1] = email, [2] = rating,  [3] = comment, [4] = follow-up request
-    Activity matchingActivity = Helper.findMatchingActivity(activityId, ActivityList);
+    Activity matchingActivity = Helper.findMatchingActivity(activityId, activityList);
     int reviewId;
     String actId;
 
@@ -347,8 +347,8 @@ public class OperatorManagementSystem {
     actId = matchingActivity.getID();
     PrivateReview newReview = new PrivateReview(options[0], options[2], options[3], actId, reviewId, options[1], options[4]);
 
-    // add review to ReviewList and activity
-    ReviewList.add(newReview);
+    // add review to reviewList and activity
+    reviewList.add(newReview);
     matchingActivity.addReview(newReview);
 
     // print out message 
@@ -357,10 +357,15 @@ public class OperatorManagementSystem {
 
 
 
+
+  /// ---------------------------------------
+  /// EXPERT REVIEWS are visible to everyone.
+  /// An expert can recommend an activity.
+  /// ---------------------------------------
   public void addExpertReview(String activityId, String[] options) {
     /// options array include:
     /// [0] = name, [1] = rating, [2] = comment,  [3] = recommend
-    Activity matchingActivity = Helper.findMatchingActivity(activityId, ActivityList);
+    Activity matchingActivity = Helper.findMatchingActivity(activityId, activityList);
     int reviewId;
     String actId;
 
@@ -376,8 +381,8 @@ public class OperatorManagementSystem {
     actId = matchingActivity.getID();
     ExpertReview newReview = new ExpertReview(options[0], options[1], options[2], actId, reviewId, options[3]);
 
-    // add review to ReviewList and activity
-    ReviewList.add(newReview);
+    // add review to reviewList and activity
+    reviewList.add(newReview);
     matchingActivity.addReview(newReview);
 
     // print out message 
@@ -391,14 +396,8 @@ public class OperatorManagementSystem {
   /// Public, private, expert review included.
   /// ---------------------------------------------
   public void displayReviews(String activityId) {
-    Activity matchingActivity = null;
+    Activity matchingActivity = Helper.findMatchingActivity(activityId, activityList);
     ArrayList<Review> reviews;
-    // check for valid activity id
-    for(Activity activity : ActivityList){
-      if(activity.getID().equalsIgnoreCase(activityId)){
-        matchingActivity = activity;
-      }
-    }
 
     // if no valid activity found
     if(matchingActivity == null){
@@ -414,19 +413,106 @@ public class OperatorManagementSystem {
     Helper.printAllReviews(reviews);
   }
 
+
+
+  /// ----------------------------------------------------------
+  /// Admins can endorse PUBLIC reviews only
+  /// An endorsed review will give an extra message when printed
+  /// ----------------------------------------------------------
   public void endorseReview(String reviewId) {
-    // TODO implement
+    PublicReview publicReview;
+    // find review through Id
+    Review matchingReview = Helper.findMatchingReview(reviewId, reviewList);
+
+    // check if reviewId is valid
+    if(matchingReview == null){
+      System.out.println(MessageCli.REVIEW_NOT_FOUND.getMessage(reviewId));
+      return;
+    }
+
+    // check if review is a public review
+    if(!(matchingReview instanceof PublicReview)){
+      System.out.println(MessageCli.REVIEW_NOT_ENDORSED.getMessage(reviewId));
+      return;
+    }
+
+    // add endorsement to public review
+    publicReview = (PublicReview) matchingReview; // cast to PublicReview
+    publicReview.addEndorsement();
+    System.out.println(MessageCli.REVIEW_ENDORSED.getMessage(reviewId)); // print message 
   }
 
+  
+  /// -------------------------------------------------------------------
+  /// Activity admins can resolve a PRIVATE review
+  /// Once resolved, the admins message is printed underneath the review.
+  /// -------------------------------------------------------------------
   public void resolveReview(String reviewId, String response) {
-    // TODO implement
+    PrivateReview privateReview;
+    // find review through Id
+    Review matchingReview = Helper.findMatchingReview(reviewId, reviewList);
+
+    // check if reviewId is valid
+    if(matchingReview == null){
+      System.out.println(MessageCli.REVIEW_NOT_FOUND.getMessage(reviewId));
+      return;
+    }
+
+    // check if review is a private review
+    if(!(matchingReview instanceof PrivateReview)){
+      System.out.println(MessageCli.REVIEW_NOT_RESOLVED.getMessage(reviewId));
+      return;
+    }
+
+    // resolve private review
+    privateReview = (PrivateReview) matchingReview;
+    privateReview.resolve(response);
+    System.out.println(MessageCli.REVIEW_RESOLVED.getMessage(privateReview.getID()));
+    
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {
-    // TODO implement
+    ExpertReview expertReview;
+    // find review through Id
+    Review matchingReview = Helper.findMatchingReview(reviewId, reviewList);
+
+    // check if reviewId is valid
+    if(matchingReview == null){
+      System.out.println(MessageCli.REVIEW_NOT_FOUND.getMessage(reviewId));
+      return;
+    }
+
+    // check if review is a private review
+    if(!(matchingReview instanceof ExpertReview)){
+      System.out.println(MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.getMessage(reviewId));
+      return;
+    }
+
+    // add image to expert review
+    expertReview = (ExpertReview) matchingReview;
+    expertReview.addImage(imageName);
+    System.out.println(MessageCli.REVIEW_IMAGE_ADDED.getMessage(imageName, reviewId));
   }
 
+  /// ----------------------------------------------------
+  /// Display the highest RATED ACTIVITY based on LOCATION
+  /// The ratings of each location are averaged.
+  /// Only take into account PUBLIC and EXPERT reviews.
+  /// ----------------------------------------------------
   public void displayTopActivities() {
-    // TODO implement
+    // Stores the top reviewed activity of each location
+    Activity topAuckland = null;
+    Activity topHamilton = null;
+    Activity topTauranga = null;
+    Activity topTaupo = null;
+    Activity topWellington = null;
+    Activity topNelson = null;
+    Activity topChristchurch = null;
+    Activity topDunedin = null;
+
+    // for loop over all activities
+    for(Activity activity : activityList){
+      
+    }
   }
 }

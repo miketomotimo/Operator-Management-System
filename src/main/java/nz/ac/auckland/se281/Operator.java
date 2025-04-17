@@ -8,7 +8,7 @@ public class Operator {
   private String name;
   private Types.Location location;
   private String id;
-  private ArrayList<Activity> ActivityList = new ArrayList<Activity>();
+  private ArrayList<Activity> activityList = new ArrayList<Activity>();
 
   public Operator(String operatorName, Types.Location location, int idNum){
     this.name = operatorName;
@@ -41,13 +41,13 @@ public class Operator {
   // add an activity to an operator 
   public void addActivity(String name, Types.ActivityType type){
     // get amount of activities tied to an operator and add by 1, as the id starts at 1
-    int idNum = this.ActivityList.size() + 1;
+    int idNum = this.activityList.size() + 1;
     Activity newActivity = new Activity(name, type, idNum, id);
-    ActivityList.add(newActivity);
+    activityList.add(newActivity);
   }
 
   public ArrayList<Activity> getActivities(){
-    return ActivityList;
+    return activityList;
   }
 
 
