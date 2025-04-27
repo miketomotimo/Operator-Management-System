@@ -20,41 +20,6 @@ public class Helper {
     return initials.toUpperCase(); 
   }
 
-  
-  // get location data type from a string
-  public static Types.Location setLocation(String location){
-    // format location string
-    location = location.toLowerCase(); // make case insensitive
-    
-    // assign location enum from Types.java to location attribute
-    // also include common nicknames
-    if(location.equals("akl") || location.equals("auckland") || location.equals("tāmaki makaurau") || location.equals("auck")){ 
-      return Types.Location.AKL; 
-    }
-    else if(location.equals("hlz") || location.equals("hamilton") || location.equals("kirikiriroa") || location.equals("ham")){ 
-      return Types.Location.HLZ; 
-    }
-    else if(location.equals("trg") || location.equals("tauranga") || location.equals("ranga")){
-      return Types.Location.TRG; 
-    }
-    else if(location.equals("tuo") || location.equals("taupo") || location.equals("taupō-nui-a-tia") || location.equals("tau")){ 
-      return Types.Location.TUO; 
-    }
-    else if(location.equals("wlg") || location.equals("wellington") || location.equals("te whanganui-a-tara") || location.equals("well")){ 
-      return Types.Location.WLG; 
-    }
-    else if(location.equals("nsn") || location.equals("nelson") || location.equals("whakatu") || location.equals("nel")){ 
-      return Types.Location.NSN; 
-    }
-    else if(location.equals("chc") || location.equals("christchurch") || location.equals("ōtautahi") || location.equals("christ")){ 
-      return Types.Location.CHC; 
-    }
-    else if(location.equals("dud") || location.equals("dunedin") || location.equals("ōtepoti") || location.equals("dun")){ 
-      return Types.Location.DUD; 
-    }
-    return null; // if location is not valid, return null
-  }
-
 
   // pad number zeroes until it is 3 digits long
   public static String ThreeDigit(int num){
@@ -122,10 +87,10 @@ public class Helper {
     return introMessage;
   }
 
-  public static Operator retrieveActivitiesOperator(String activityId, ArrayList<Operator> OperatorList){
+  public static Operator retrieveActivitiesOperator(String activityId, ArrayList<Operator> operatorList){
     String operatorId;
     // iterate through all operators that matches the id
-    for(Operator operator : OperatorList){
+    for(Operator operator : operatorList){
       // retrieve operator's ID
       operatorId = operator.getID();
 
@@ -137,10 +102,10 @@ public class Helper {
     return null;
   }
 
-  public static Activity findMatchingActivity(String activityId, ArrayList<Activity> ActivityList){
+  public static Activity findMatchingActivity(String activityId, ArrayList<Activity> activityList){
 
     // find activity through activityId
-    for(Activity activity : ActivityList){
+    for(Activity activity : activityList){
       if(activity.getID().equalsIgnoreCase(activityId)){
         return activity;
       }
@@ -150,10 +115,10 @@ public class Helper {
     return null;
   }
 
-  public static Review findMatchingReview(String reviewId, ArrayList<Review> ReviewList){
+  public static Review findMatchingReview(String reviewId, ArrayList<Review> reviewList){
 
     // find review through reviewId
-    for(Review review : ReviewList){
+    for(Review review : reviewList){
       if(review.getID().equalsIgnoreCase(reviewId)){
         return review;
       }
@@ -163,24 +128,24 @@ public class Helper {
     return null;
   }
 
-  public static void printAllActivities(ArrayList<Activity> ActivityList, ArrayList<Operator> OperatorList){
+  public static void printAllActivities(ArrayList<Activity> activityList, ArrayList<Operator> operatorList){
     String name, type, id, operatorName;
-    for(Activity activity : ActivityList){
+    for(Activity activity : activityList){
       // all activity properties
       name = activity.getName();
       type = activity.getType().toString();
       id = activity.getID();
       // retrieve operator name tied to the activity
-      operatorName = Helper.retrieveActivitiesOperator(id, OperatorList).getName();
+      operatorName = Helper.retrieveActivitiesOperator(id, operatorList).getName();
 
       // print message
       System.out.println(MessageCli.ACTIVITY_ENTRY.getMessage(name, id, type, operatorName));
     }
   }
 
-  public static void printAllOperators(ArrayList<Operator> OperatorList){
+  public static void printAllOperators(ArrayList<Operator> operatorList){
     String operatorName, ID, locName;
-    for(Operator operator : OperatorList){
+    for(Operator operator : operatorList){
       // get relevant attributes of operator
       operatorName = operator.getName();
       ID = operator.getID();
@@ -191,10 +156,10 @@ public class Helper {
     }
   }
 
-  public static void printAllReviews(ArrayList<Review> ReviewList){
+  public static void printAllReviews(ArrayList<Review> reviewList){
     String ReviewerName, ID, comment, rating, images;
     PublicReview publicReview; PrivateReview privateReview; ExpertReview expertReview;
-    for(Review review: ReviewList){
+    for(Review review: reviewList){
       // get relevant attributes of review
       ReviewerName = review.getName();
       rating = review.getRating();

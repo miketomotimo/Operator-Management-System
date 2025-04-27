@@ -46,7 +46,8 @@ public class OperatorManagementSystem {
     /// If keyword is not *
     /// --------------------
     else {
-      Types.Location location = Helper.setLocation(keyword); // turn keyword into location object
+      // turn keyword into location object
+      Types.Location location = Types.Location.fromString(keyword);
 
       // iterate through all operator in operatorList and see if it matches location
       for (Operator operator : operatorList) {
@@ -91,9 +92,9 @@ public class OperatorManagementSystem {
       return;
     }
 
-    // retrieve enum location from location
+    
     location = location.trim(); // remove trailing spaces from location
-    Types.Location loc = Helper.setLocation(location);
+    Types.Location loc = Types.Location.fromString(location); // retrieve enum location from location
 
     // ensure that location name is in the Types.Location enum
     if (loc == null) {
