@@ -10,7 +10,8 @@ public class OperatorManagementSystem {
   ArrayList<Review> reviewList = new ArrayList<Review>(); // store all reviews
 
   // Do not change the parameters of the constructor
-  public OperatorManagementSystem() {}
+  public OperatorManagementSystem() {
+  }
 
   /// -------------------------------------------
   /// Search Operators using keyword as a filter.
@@ -92,7 +93,6 @@ public class OperatorManagementSystem {
       return;
     }
 
-    
     location = location.trim(); // remove trailing spaces from location
     Types.Location loc = Types.Location.fromString(location); // retrieve enum location from location
 
@@ -109,9 +109,8 @@ public class OperatorManagementSystem {
       if (operator.getName().equals(operatorName) && operator.getLocation().equals(loc)) {
 
         // format locname with loc format then print message
-        locname =
-            Helper.locFormat(
-                operator.getLocation().getNameEnglish(), operator.getLocation().getNameTeReo());
+        locname = Helper.locFormat(
+            operator.getLocation().getNameEnglish(), operator.getLocation().getNameTeReo());
         System.out.println(
             MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.getMessage(
                 operator.getName(), locname));
@@ -152,8 +151,7 @@ public class OperatorManagementSystem {
     for (Operator operator : operatorList) {
       if (operator.getID().equals(operatorId)) {
         // show all activities of that operator
-        activities =
-            operator.getActivities(); // retrieve array list of activities tied to that operator
+        activities = operator.getActivities(); // retrieve array list of activities tied to that operator
 
         // if there are no activities, stop method and print message
         System.out.println(Helper.makeActivityIntroMessage(activities.size()));
@@ -205,10 +203,9 @@ public class OperatorManagementSystem {
 
         // get that created activity from operator
         size = operator.getActivities().size();
-        newActivity =
-            operator
-                .getActivities()
-                .get(size - 1); // get the last element of the operator's activities
+        newActivity = operator
+            .getActivities()
+            .get(size - 1); // get the last element of the operator's activities
         typeName = newActivity.getType().getName();
 
         // add newActivity to activityList
@@ -304,12 +301,12 @@ public class OperatorManagementSystem {
   /// --------------------------------------------------------------
   public void addPublicReview(String activityId, String[] options) {
     /// options array include:
-    /// [0] = name, [1] = anonimity, [2] = rating,  [3] = comment
+    /// [0] = name, [1] = anonimity, [2] = rating, [3] = comment
     Activity matchingActivity = Helper.findMatchingActivity(activityId, activityList);
     int reviewId;
-    String
-        actId; // proper activity id with correct case, in case activityId parameter has incorrect
-               // case
+    String actId; // proper activity id with correct case, in case activityId parameter has
+                  // incorrect
+                  // case
 
     // if invalid ID
     if (matchingActivity == null) {
@@ -321,11 +318,9 @@ public class OperatorManagementSystem {
     // amount of reviews in the matching activity + 1 is the ID for the review
     reviewId = matchingActivity.getReviews().size() + 1;
     actId = matchingActivity.getID();
-    options[2] =
-        Integer.toString(
-            Helper.ratingLimits(Integer.parseInt(options[2]))); // make sure limit is between 1-5
-    PublicReview newReview =
-        new PublicReview(options[0], options[2], options[3], actId, reviewId, options[1]);
+    options[2] = Integer.toString(
+        Helper.ratingLimits(Integer.parseInt(options[2]))); // make sure limit is between 1-5
+    PublicReview newReview = new PublicReview(options[0], options[2], options[3], actId, reviewId, options[1]);
 
     // add review to reviewList and activity
     reviewList.add(newReview);
@@ -343,7 +338,8 @@ public class OperatorManagementSystem {
   /// ------------------------------------------------
   public void addPrivateReview(String activityId, String[] options) {
     /// options array include:
-    /// [0] = name, [1] = email, [2] = rating,  [3] = comment, [4] = follow-up request
+    /// [0] = name, [1] = email, [2] = rating, [3] = comment, [4] = follow-up
+    /// request
     Activity matchingActivity = Helper.findMatchingActivity(activityId, activityList);
     int reviewId;
     String actId;
@@ -358,12 +354,10 @@ public class OperatorManagementSystem {
     // add review
     reviewId = matchingActivity.getReviews().size() + 1;
     actId = matchingActivity.getID();
-    options[2] =
-        Integer.toString(
-            Helper.ratingLimits(Integer.parseInt(options[2]))); // make sure limit is between 1-5
-    PrivateReview newReview =
-        new PrivateReview(
-            options[0], options[2], options[3], actId, reviewId, options[1], options[4]);
+    options[2] = Integer.toString(
+        Helper.ratingLimits(Integer.parseInt(options[2]))); // make sure limit is between 1-5
+    PrivateReview newReview = new PrivateReview(
+        options[0], options[2], options[3], actId, reviewId, options[1], options[4]);
 
     // add review to reviewList and activity
     reviewList.add(newReview);
@@ -381,7 +375,7 @@ public class OperatorManagementSystem {
   /// ---------------------------------------
   public void addExpertReview(String activityId, String[] options) {
     /// options array include:
-    /// [0] = name, [1] = rating, [2] = comment,  [3] = recommend
+    /// [0] = name, [1] = rating, [2] = comment, [3] = recommend
     Activity matchingActivity = Helper.findMatchingActivity(activityId, activityList);
     int reviewId;
     String actId;
@@ -396,11 +390,9 @@ public class OperatorManagementSystem {
     // add review
     reviewId = matchingActivity.getReviews().size() + 1;
     actId = matchingActivity.getID();
-    options[1] =
-        Integer.toString(
-            Helper.ratingLimits(Integer.parseInt(options[1]))); // make sure limit is between 1-5
-    ExpertReview newReview =
-        new ExpertReview(options[0], options[1], options[2], actId, reviewId, options[3]);
+    options[1] = Integer.toString(
+        Helper.ratingLimits(Integer.parseInt(options[1]))); // make sure limit is between 1-5
+    ExpertReview newReview = new ExpertReview(options[0], options[1], options[2], actId, reviewId, options[3]);
 
     // add review to reviewList and activity
     reviewList.add(newReview);
@@ -521,7 +513,8 @@ public class OperatorManagementSystem {
     /// -----------------------------------------------------------------------------
     /// Stores the top reviewed activity of each location
     /// create an array list that stores the top activities based on location:
-    /// [0] = Auckland, [1] = Hamilton, [2] = Tauranga, [3] = Taupo, [4] = Wellington
+    /// [0] = Auckland, [1] = Hamilton, [2] = Tauranga, [3] = Taupo, [4] =
+    /// Wellington
     /// [5] = Nelson, [6] = Christchurch, [7] = Dunedin
     /// ------------------------------------------------------------------------------
     ArrayList<Activity> topActivities = new ArrayList<Activity>(Collections.nCopies(8, null));
@@ -542,21 +535,21 @@ public class OperatorManagementSystem {
       // compare with previously iterated activities in that location
       switch (location) {
         case Types.Location.AKL ->
-            topActivities.set(0, Helper.compareAvgRatings(topActivities.get(0), activity));
+          topActivities.set(0, Helper.compareAvgRatings(topActivities.get(0), activity));
         case Types.Location.HLZ ->
-            topActivities.set(1, Helper.compareAvgRatings(topActivities.get(1), activity));
+          topActivities.set(1, Helper.compareAvgRatings(topActivities.get(1), activity));
         case Types.Location.TRG ->
-            topActivities.set(2, Helper.compareAvgRatings(topActivities.get(2), activity));
+          topActivities.set(2, Helper.compareAvgRatings(topActivities.get(2), activity));
         case Types.Location.TUO ->
-            topActivities.set(3, Helper.compareAvgRatings(topActivities.get(3), activity));
+          topActivities.set(3, Helper.compareAvgRatings(topActivities.get(3), activity));
         case Types.Location.WLG ->
-            topActivities.set(4, Helper.compareAvgRatings(topActivities.get(4), activity));
+          topActivities.set(4, Helper.compareAvgRatings(topActivities.get(4), activity));
         case Types.Location.NSN ->
-            topActivities.set(5, Helper.compareAvgRatings(topActivities.get(5), activity));
+          topActivities.set(5, Helper.compareAvgRatings(topActivities.get(5), activity));
         case Types.Location.CHC ->
-            topActivities.set(6, Helper.compareAvgRatings(topActivities.get(6), activity));
+          topActivities.set(6, Helper.compareAvgRatings(topActivities.get(6), activity));
         case Types.Location.DUD ->
-            topActivities.set(7, Helper.compareAvgRatings(topActivities.get(7), activity));
+          topActivities.set(7, Helper.compareAvgRatings(topActivities.get(7), activity));
       }
     }
     // iterate through all locations enum
@@ -567,18 +560,18 @@ public class OperatorManagementSystem {
       teReoName = loc.getNameTeReo();
       locFormat = Helper.locFormat(engName, teReoName);
 
-      // if no activities in a location has any reviews (AKA index in topActivities is 0
+      // if no activities in a location has any reviews (AKA index in topActivities is
+      // 0
       if (topActivities.get(i).averageRating() == 0) {
         System.out.println(MessageCli.NO_REVIEWED_ACTIVITIES.getMessage(locFormat)); // print message
         i++;
         continue; // skip to the next loop iteration
       }
-      
+
       // if there is a top ranked activity
       activityName = topActivities.get(i).getName(); // get name of activity
-      averagedRating =
-          Integer.toString(
-              topActivities.get(i).averageRating()); // get avg rating and convert to string
+      averagedRating = Integer.toString(
+          topActivities.get(i).averageRating()); // get avg rating and convert to string
       System.out.println(
           MessageCli.TOP_ACTIVITY.getMessage(locFormat, activityName, averagedRating));
 
